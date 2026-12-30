@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Gerador de senhas com Web Crypto, sorteio sem viés e cálculo exato de entropia." />
+    <meta name="theme-color" content="#0b0c0c" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>pwgen — Gerador de Senhas</title>
+  </head>
+  <body>
+    <div class="term">
+      <header class="bar">
+        <span class="bar__title">pwgen</span>
+        <span class="bar__path">~/security/password-generator</span>
+        <span class="bar__status" title="Nada sai do seu navegador">● local</span>
+      </header>
+
+      <main class="grid">
+        <section class="panel output" aria-labelledby="output-title">
+          <h1 id="output-title" class="prompt"><span>$</span> pwgen --generate</h1>
+
+          <div class="password" id="password" aria-live="polite" aria-label="Senha gerada" tabindex="0"></div>
+
+          <div class="actions">
+            <button type="button" class="btn btn--primary" id="copy"><kbd>C</kbd> copiar</button>
+            <button type="button" class="btn" id="regenerate"><kbd>R</kbd> gerar outra</button>
+          </div>
+
+          <p class="error" id="error" role="alert"></p>
+
+          <div class="meter" id="meter" data-level="very-strong">
+            <div class="meter__bar" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <dl class="meter__stats">
+              <div><dt>força</dt><dd id="strength">—</dd></div>
+              <div><dt>entropia</dt><dd id="entropy">—</dd></div>
+              <div class="meter__wide"><dt>força bruta offline*</dt><dd id="crack">—</dd></div>
+            </dl>
+            <p class="meter__note">* média para encontrar a senha a 10 bilhões de tentativas/s (GPU contra hash rápido).</p>
+          </div>
+        </section>
+
+        <section class="panel options" aria-labelledby="options-title">
+          <h2 id="options-title" class="prompt"><span>#</span> opções</h2>
+
+          <div class="length">
+            <label for="length-range">tamanho</label>
+            <input type="range" id="length-range" min="4" max="128" value="20" />
+            <input type="number" id="length-number" min="4" max="128" value="20" aria-label="Tamanho em caracteres" />
+          </div>
+
+          <fieldset class="sets" id="sets">
+            <legend>caracteres</legend>
+          </fieldset>
+
+          <fieldset class="sets">
+            <legend>regras</legend>
+            <label class="check">
+              <input type="checkbox" id="requireEach" />
+              <span class="check__box" aria-hidden="true"></span>
+              <span>exigir ao menos um de cada tipo</span>
+            </label>
+            <label class="check">
+              <input type="checkbox" id="excludeAmbiguous" />
+              <span class="check__box" aria-hidden="true"></span>
+              <span>evitar ambíguos <code>I l 1 | O 0 o</code></span>
+            </label>
+          </fieldset>
+
+          <label class="field">
+            <span>excluir caracteres</span>
+            <input type="text" id="exclude" maxlength="60" spellcheck="false" autocomplete="off" placeholder="ex.: {}[]<>" />
+          </label>
+        </section>
+
+        <section class="panel batch" aria-labelledby="batch-title">
+          <header class="batch__header">
+            <h2 id="batch-title" class="prompt"><span>$</span> pwgen --count</h2>
+            <select id="count" aria-label="Quantidade de senhas">
+              <option value="5">5</option>
+              <option value="10">10</option>
+              <option value="20">20</option>
+            </select>
+            <button type="button" class="btn" id="batch-generate">gerar lote</button>
+            <button type="button" class="btn" id="batch-copy" disabled>copiar todas</button>
+          </header>
+          <ol class="batch__list" id="batch-list"></ol>
+          <p class="batch__empty" id="batch-empty">Gere várias senhas de uma vez, com as mesmas opções. Clique em uma linha para copiá-la.</p>
+        </section>
+      </main>
+
+      <footer class="foot">
+        Gerado com <code>crypto.getRandomValues</code> no seu navegador. Nenhuma senha é enviada ou armazenada; apenas as opções ficam salvas.
+      </footer>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
