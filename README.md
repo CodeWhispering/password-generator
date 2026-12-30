@@ -2,7 +2,7 @@
 
 # pwgen — Gerador de Senhas
 
-[![Testes](https://github.com/NullVulp/password-generator/actions/workflows/testes.yml/badge.svg)](https://github.com/NullVulp/password-generator/actions/workflows/testes.yml)
+[![Testes](https://github.com/CodeWhispering/password-generator/actions/workflows/testes.yml/badge.svg)](https://github.com/CodeWhispering/password-generator/actions/workflows/testes.yml)
 
 Gerador de senhas que roda 100% no navegador, com **aleatoriedade criptográfica**, **sorteio sem viés** e **cálculo exato de entropia**, inclusive quando a senha precisa ter ao menos um caractere de cada tipo.
 
@@ -100,7 +100,7 @@ password-generator/
 Requisitos: **Node.js 20+** e npm.
 
 ```bash
-git clone https://github.com/NullVulp/password-generator.git
+git clone https://github.com/CodeWhispering/password-generator.git
 cd password-generator
 npm install
 ```

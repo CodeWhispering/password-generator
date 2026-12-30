@@ -4,7 +4,7 @@
   "description": "Gerador de senhas com Web Crypto, sorteio sem viés e cálculo exato de entropia.",
   "type": "module",
   "private": true,
-  "author": "NullVulp",
+  "author": "CodeWhispering",
   "license": "MIT",
   "scripts": {
     "dev": "vite",
